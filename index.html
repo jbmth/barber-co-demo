@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber &amp; Co. — Barbershop · New Jersey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a09;--bg-2:#141110;--ink:#f4efe9;--muted:#9a9088;
+  --copper:#d4814a;--copper-bright:#f0995a;--line:rgba(244,239,233,.10);
+  --display:'Anton',sans-serif;--body:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+section{position:relative}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;transition:.4s ease}
+nav.scrolled{background:rgba(12,10,9,.82);backdrop-filter:blur(14px);padding:14px 28px;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--display);font-size:1.4rem;letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.logo .dot{width:9px;height:9px;background:var(--copper);border-radius:50%}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;transition:color .25s}
+.nav-links a:hover{color:var(--ink)}
+.btn{font-family:var(--body);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;background:var(--copper);color:#1a1209;border:none;padding:13px 22px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .25s,background .25s,box-shadow .25s;text-align:center}
+.btn:hover{background:var(--copper-bright);transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,129,74,.35)}
+.btn.outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.outline:hover{border-color:var(--copper);background:transparent;box-shadow:none}
+.menu-toggle{display:none;background:none;border:none;color:var(--ink);font-size:1.6rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:90px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-20%;right:-10%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(212,129,74,.18),transparent 60%);filter:blur(20px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--copper);text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;font-weight:700;margin-bottom:24px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--copper)}
+.hero h1{font-family:var(--display);font-weight:400;line-height:.94;letter-spacing:.01em;font-size:clamp(3rem,8vw,6.6rem);text-transform:uppercase}
+.hero h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero h1 .cop{color:var(--copper)}
+.hero p.lead{color:var(--muted);font-size:1.08rem;max-width:460px;margin:26px 0 16px}
+.hero .sub{color:var(--ink);font-weight:600;max-width:460px;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero-visual{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.05);transition:transform 1.2s ease}
+.hero-visual:hover img{transform:scale(1.06)}
+.hero-visual .tag{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(transparent,rgba(12,10,9,.92));font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem}
+.hero-visual .tag span{color:var(--copper)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;margin-top:50px}
+.marquee-track{display:inline-block;animation:scroll 24s linear infinite;font-family:var(--display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.06em}
+.marquee-track span{margin:0 26px;color:var(--muted)}
+.marquee-track span b{color:var(--copper);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.sec-head{margin-bottom:50px;max-width:660px}
+.sec-head .eyebrow{margin-bottom:16px}
+.sec-head h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
+.sec-head p{color:var(--muted);margin-top:16px}
+
+/* PRICING */
+#pricing{padding:120px 0}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tier{border:1px solid var(--line);border-radius:4px;padding:30px 26px;background:var(--bg-2);display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.tier:hover{transform:translateY(-6px);border-color:var(--copper)}
+.tier.featured{border-color:var(--copper);background:linear-gradient(180deg,rgba(212,129,74,.10),var(--bg-2))}
+.tier .badge{align-self:flex-start;text-transform:uppercase;letter-spacing:.14em;font-size:.62rem;font-weight:700;color:var(--copper);border:1px solid var(--copper);padding:5px 10px;border-radius:2px;margin-bottom:18px}
+.tier h3{font-size:1.18rem;font-weight:800;letter-spacing:.01em;margin-bottom:6px}
+.tier .price{font-family:var(--display);font-size:2.6rem;line-height:1;margin:6px 0 4px}
+.tier .price small{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.tier ul{list-style:none;margin:18px 0 24px;flex:1}
+.tier ul li{color:var(--muted);font-size:.88rem;padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:9px}
+.tier ul li::before{content:"✶";color:var(--copper);font-size:.7rem;margin-top:3px}
+.pricing-note{margin-top:26px;color:var(--muted);font-size:.86rem;display:flex;gap:10px;align-items:flex-start;border-left:2px solid var(--copper);padding-left:16px}
+
+/* SPLIT lanes */
+#lanes{padding:120px 0;background:var(--bg-2)}
+.lane-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lane{border:1px solid var(--line);border-radius:4px;padding:42px 38px;background:var(--bg)}
+.lane .ic{font-size:1.8rem;margin-bottom:18px}
+.lane h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.9rem;margin-bottom:14px}
+.lane p{color:var(--muted);margin-bottom:22px}
+.lane .tagline{color:var(--copper);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+
+/* PRIORITY FORM */
+#priority{padding:120px 0}
+.pri-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.deposit{border:1px solid var(--line);border-radius:4px;padding:30px;background:var(--bg-2);margin-top:30px}
+.deposit h4{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--copper);margin-bottom:14px;font-weight:700}
+.deposit p{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.form-card{background:var(--bg-2);border:1px solid var(--line);border-radius:4px;padding:38px}
+.field{margin-bottom:18px}
+.field label{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:13px 14px;border-radius:2px;font-family:var(--body);font-size:.95rem;transition:border .25s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--copper)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-card .btn{width:100%;padding:16px;margin-top:8px}
+
+/* VISIT */
+#visit{padding:120px 0;background:var(--bg-2)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.map-embed{width:100%;height:380px;border:1px solid var(--line);border-radius:4px;filter:grayscale(.4) invert(.92) contrast(.85)}
+.visit-info h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,4.4vw,3rem);line-height:1;margin-bottom:24px}
+.hours{list-style:none;margin-bottom:24px}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.hours li span:first-child{text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:.84rem}
+.hours li span:last-child{color:var(--muted)}
+.hours li.closed span:last-child{color:var(--copper)}
+.travel{border-left:2px solid var(--copper);padding:4px 0 4px 16px;color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.travel b{color:var(--ink)}
+.visit-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* GALLERY */
+#gallery{padding:120px 0}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal a{display:block;overflow:hidden;border-radius:4px;aspect-ratio:1;border:1px solid var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.05);transition:transform .7s,filter .5s}
+.gal a:hover img{transform:scale(1.08);filter:grayscale(0)}
+.gal a:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+
+/* REVIEWS */
+#reviews{padding:120px 0;background:var(--bg-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border:1px solid var(--line);border-radius:4px;padding:30px;background:var(--bg)}
+.rev .stars{color:var(--copper);letter-spacing:3px;margin-bottom:14px}
+.rev p{font-size:.96rem;margin-bottom:18px}
+.rev .who{text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;color:var(--muted);font-weight:700}
+
+footer{padding:70px 0 40px;border-top:1px solid var(--line)}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:50px}
+.foot-grid .logo{font-size:1.7rem;margin-bottom:14px}
+.foot-col h4{text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--copper);margin-bottom:16px;font-weight:700}
+.foot-col p,.foot-col a{color:var(--muted);font-size:.92rem;display:block;margin-bottom:8px;text-decoration:none;transition:color .25s}
+.foot-col a:hover{color:var(--ink)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;padding-top:24px;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){.tiers{grid-template-columns:repeat(2,1fr)}.pri-grid,.visit-grid{grid-template-columns:1fr;gap:40px}.rev-grid{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:26px;transform:translateX(100%);transition:transform .4s ease}
+  .nav-links.open{transform:none}.nav-links a{font-size:1.1rem}.menu-toggle{display:block;z-index:101}
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:40px}.hero-visual{display:none}
+  .lane-grid{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.gal a:nth-child(1){grid-row:auto;aspect-ratio:1}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:540px){.tiers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo"><span class="dot"></span>BARBER &amp; CO.</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#pricing" onclick="closeMenu()">Pricing</a>
+    <a href="#lanes" onclick="closeMenu()">Walk-In / Priority</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#visit" onclick="closeMenu()">Visit</a>
+    <a href="#priority" class="btn" onclick="closeMenu()">Request Priority Cut</a>
+  </div>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Fresh Cuts · New Jersey</span>
+      <h1><span class="cop">Clean</span> cuts.<br><span class="out">Fair</span> prices.<br>No stress.</h1>
+      <p class="lead">Walk-ins are always welcome. Standard cuts start at $25.</p>
+      <p class="sub">Traveling from NY or farther? Request a Priority Cut and lock in your spot before you arrive.</p>
+      <div class="hero-cta">
+        <a href="#priority" class="btn">Request Priority Cut</a>
+        <a href="#visit" class="btn outline">Get Directions</a>
+        <a href="tel:+15550123456" class="btn outline">Call the Shop</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80" alt="Barber at work">
+      <div class="tag">Walk-Ins Welcome<br><span>Priority slots available</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Walk-Ins Welcome <b>✶</b></span><span>Priority Cuts <b>✶</b></span><span>Skin Fades <b>✶</b></span><span>Beard Sculpting <b>✶</b></span><span>Hot Towel Shaves <b>✶</b></span>
+    <span>Walk-Ins Welcome <b>✶</b></span><span>Priority Cuts <b>✶</b></span><span>Skin Fades <b>✶</b></span><span>Beard Sculpting <b>✶</b></span><span>Hot Towel Shaves <b>✶</b></span>
+  </div>
+</div>
+
+<!-- TWO LANES -->
+<section id="lanes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Two Ways In</span>
+      <h2>Walk in. Or lock it in.</h2>
+      <p>Locals keep the walk-in culture they love. Out-of-town clients can reserve a guaranteed chair so the trip is never wasted.</p>
+    </div>
+    <div class="lane-grid">
+      <div class="lane reveal">
+        <div class="ic">🚶</div>
+        <div class="tagline">For Local Regulars</div>
+        <h3>Walk-In</h3>
+        <p>No appointment, no fuss. Come in, grab a seat, and get the same sharp cut at the standard price. First come, first served.</p>
+        <a href="#visit" class="btn outline">Get Directions</a>
+      </div>
+      <div class="lane reveal">
+        <div class="ic">⚡</div>
+        <div class="tagline">For Out-of-Town Clients</div>
+        <h3>Priority</h3>
+        <p>Traveling in and need a guaranteed spot? Reserve a time slot, skip the wait, and pay for priority — not for where you're from. Deposit secures your chair.</p>
+        <a href="#priority" class="btn">Request Priority Cut</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Menu</span>
+      <h2>Simple, Honest Pricing</h2>
+      <p>Same craft on every chair. You're only ever paying for service and priority — never a "from out of town" surcharge.</p>
+    </div>
+    <div class="tiers reveal">
+      <div class="tier">
+        <span class="badge">Local Favorite</span>
+        <h3>Walk-In Cut</h3>
+        <div class="price">$25<small> +</small></div>
+        <ul>
+          <li>Classic cut &amp; style</li>
+          <li>First come, first served</li>
+          <li>Standard pricing</li>
+        </ul>
+        <a href="#visit" class="btn outline">Just Walk In</a>
+      </div>
+      <div class="tier featured">
+        <span class="badge">Guaranteed Spot</span>
+        <h3>Priority Cut</h3>
+        <div class="price">$45<small> +</small></div>
+        <ul>
+          <li>Reserved time slot</li>
+          <li>Little to no waiting</li>
+          <li>Same great haircut</li>
+          <li>Deposit required</li>
+        </ul>
+        <a href="#priority" class="btn">Request Now</a>
+      </div>
+      <div class="tier">
+        <span class="badge">Full Service</span>
+        <h3>Cut + Beard</h3>
+        <div class="price">$65<small> +</small></div>
+        <ul>
+          <li>Haircut + beard sculpt</li>
+          <li>Crisp line-up</li>
+          <li>Hot towel finish</li>
+          <li>Enhancements available</li>
+        </ul>
+        <a href="#priority" class="btn outline">Book This</a>
+      </div>
+      <div class="tier">
+        <span class="badge">By Request</span>
+        <h3>Private / After-Hours</h3>
+        <div class="price">$100<small> +</small></div>
+        <ul>
+          <li>Private chair time</li>
+          <li>Before or after hours</li>
+          <li>For serious clients only</li>
+          <li>Limited availability</li>
+        </ul>
+        <a href="#priority" class="btn outline">Inquire</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">All prices are "starting at." Final price depends on style, length, and add-ons. Walk-ins always pay the standard rate — priority pricing only applies to reserved, guaranteed slots.</p>
+  </div>
+</section>
+
+<!-- PRIORITY FORM -->
+<section id="priority">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Lock It In</span>
+      <h2>Request a Priority Cut</h2>
+      <p>Traveling from out of town or just need a guaranteed time? Fill this out and we'll confirm your slot and deposit details.</p>
+    </div>
+    <div class="pri-grid">
+      <div class="reveal">
+        <p style="color:var(--muted)">A Priority Cut gets you a reserved chair at a set time so you're not waiting on walk-in traffic. It's the same haircut our regulars get — you're paying for the guaranteed spot and the time we hold for you.</p>
+        <div class="deposit">
+          <h4>Deposit &amp; Policy</h4>
+          <p>Priority cuts require a deposit. The deposit goes toward the cost of your cut.</p>
+          <p>Late arrivals may lose their priority slot and be moved to walk-in order.</p>
+          <p style="color:var(--copper);font-weight:600">No deposit, no guaranteed chair — that's how we keep the spot truly reserved for you.</p>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <div class="field"><label>Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-row">
+          <div class="field"><label>Phone Number</label><input type="tel" placeholder="(555) 000-0000"></div>
+          <div class="field"><label>Where are you traveling from?</label><input type="text" placeholder="e.g. Manhattan, NY"></div>
+        </div>
+        <div class="field"><label>Service Wanted</label>
+          <select>
+            <option>Priority Cut</option>
+            <option>Cut + Beard</option>
+            <option>Private / After-Hours Cut</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Preferred Day</label><input type="date"></div>
+          <div class="field"><label>Preferred Time</label><input type="time"></div>
+        </div>
+        <div class="field"><label>Ready to send a deposit?</label>
+          <select>
+            <option>Yes — send me deposit details</option>
+            <option>I have a question first</option>
+          </select>
+        </div>
+        <button class="btn" onclick="alert('Thanks! We&#39;ll text you to confirm your priority slot and deposit details shortly.')">Request Priority Slot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Work</span>
+      <h2>Recent Cuts</h2>
+    </div>
+    <div class="gal reveal">
+      <a href="#"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=700&q=80" alt="Cut"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500&q=80" alt="Cut"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500&q=80" alt="Cut"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&q=80" alt="Cut"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?w=500&q=80" alt="Cut"></a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Word of Mouth</span>
+      <h2>What Clients Say</h2>
+      <p>Pull these straight from your Google Business Profile — real reviews build more trust than any sales copy.</p>
+    </div>
+    <div class="rev-grid reveal">
+      <div class="rev"><div class="stars">★★★★★</div><p>"Best fade in the area, hands down. Came in as a walk-in and was out looking fresh in no time."</p><div class="who">— Local Regular</div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Booked a priority slot before driving in from the city. Worth every penny — zero wait, perfect cut."</p><div class="who">— Out-of-Town Client</div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"The cut + beard combo with the hot towel is unmatched. My go-to shop now."</p><div class="who">— Repeat Customer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap visit-grid">
+    <iframe class="map-embed reveal" loading="lazy" allowfullscreen
+      src="https://www.google.com/maps?q=Newark+New+Jersey&output=embed"></iframe>
+    <div class="visit-info reveal">
+      <span class="eyebrow">Find Us</span>
+      <h2>Hours &amp; Location</h2>
+      <ul class="hours">
+        <li><span>Mon – Fri</span><span>9:00 AM – 8:00 PM</span></li>
+        <li><span>Saturday</span><span>8:00 AM – 6:00 PM</span></li>
+        <li class="closed"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:18px">📍 123 Main Street, New Jersey<br>📞 (555) 012-3456<br>🅿️ Free street parking + lot around back</p>
+      <div class="travel"><b>Coming from NY?</b> We're a short trip across the river — easy access from the PATH and major highways. Request a Priority Cut so your chair is ready the moment you arrive.</div>
+      <div class="visit-cta">
+        <a href="https://www.google.com/maps?q=Newark+New+Jersey" target="_blank" class="btn">Get Directions</a>
+        <a href="tel:+15550123456" class="btn outline">Call the Shop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo"><span class="dot"></span>BARBER &amp; CO.</div>
+        <p>Clean cuts. Fair prices.<br>Walk-ins welcome. Priority slots available.</p>
+      </div>
+      <div class="foot-col"><h4>Visit</h4><p>123 Main Street</p><p>New Jersey</p><p>(555) 012-3456</p></div>
+      <div class="foot-col"><h4>Hours</h4><p>Mon–Fri · 9–8</p><p>Sat · 8–6</p><p>Sun · Closed</p></div>
+      <div class="foot-col"><h4>Follow</h4><a href="#">Instagram</a><a href="#">Google Reviews</a><a href="#priority">Request Priority Cut</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Barber &amp; Co. Barbershop</span><span>Walk-Ins Welcome · Priority Slots Available</span></div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+function closeMenu(){document.getElementById('navLinks').classList.remove('open')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
